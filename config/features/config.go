@@ -154,6 +154,12 @@ func configureTestnet(ctx *cli.Context) error {
 			return err
 		}
 		params.UseHoodiNetworkConfig()
+	} else if ctx.Bool(GurabaTestnet.Name) {
+		log.Info("Running on the Guraba Beacon Chain Network")
+		if err := params.SetActive(params.GurabaConfig().Copy()); err != nil {
+			return err
+		}
+		params.UseGurabaNetworkConfig()
 	} else {
 		if ctx.IsSet(cmd.ChainConfigFileFlag.Name) {
 			log.Warning("Running on custom Ethereum network specified in a chain configuration YAML file")

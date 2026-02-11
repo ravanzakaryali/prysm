@@ -23,6 +23,11 @@ var (
 		Name:  "hoodi",
 		Usage: "Runs Prysm configured for the Hoodi test network.",
 	}
+	// GurabaTestnet flag for the Guraba PoS network.
+	GurabaTestnet = &cli.BoolFlag{
+		Name:  "guraba",
+		Usage: "Runs Prysm configured for the Guraba network.",
+	}
 	// Mainnet flag for easier tooling, no-op
 	Mainnet = &cli.BoolFlag{
 		Value: true,
@@ -233,6 +238,7 @@ var ValidatorFlags = append(deprecatedFlags, []cli.Flag{
 	HoleskyTestnet,
 	SepoliaTestnet,
 	HoodiTestnet,
+	GurabaTestnet,
 	Mainnet,
 	dynamicKeyReloadDebounceInterval,
 	disableAttestTimely,
@@ -259,6 +265,7 @@ var BeaconChainFlags = combinedFlags([]cli.Flag{
 	HoleskyTestnet,
 	SepoliaTestnet,
 	HoodiTestnet,
+	GurabaTestnet,
 	Mainnet,
 	disablePeerScorer,
 	disableBroadcastSlashingFlag,
@@ -308,4 +315,5 @@ var NetworkFlags = []cli.Flag{
 	SepoliaTestnet,
 	HoleskyTestnet,
 	HoodiTestnet,
+	GurabaTestnet,
 }

@@ -110,6 +110,10 @@ func cliActionRequestBlocks(cliCtx *cli.Context) error {
 		if err := params.SetActive(params.HoodiConfig()); err != nil {
 			log.Fatal(err)
 		}
+	case params.GurabaName:
+		if err := params.SetActive(params.GurabaConfig()); err != nil {
+			log.Fatal(err)
+		}
 	case params.MainnetName:
 		// Do nothing
 	default:
